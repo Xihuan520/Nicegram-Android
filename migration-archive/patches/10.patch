@@ -1,0 +1,22 @@
+From de7e6cbaac8b34cbb33a3f36d51808379329f378 Mon Sep 17 00:00:00 2001
+From: Nekokoyoshi4198 <littleangel000024@gmail.com>
+Date: Mon, 20 May 2024 19:03:08 +0500
+Subject: [PATCH] Update settings.gradle
+
+Disable sensitive settings
+---
+ settings.gradle | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/settings.gradle b/settings.gradle
+index 5575f1c2f..276cd318a 100644
+--- a/settings.gradle
++++ b/settings.gradle
+@@ -8,6 +8,7 @@ include ':nicegram-features'
+ def modules = [
+         'assistant-core',
+         'feature-nicegram-assistant',
++        'feature disable sensitive settings
+         'feature-ai-chat',
+         'feature-nicegram-billing',
+         'feature-auth',

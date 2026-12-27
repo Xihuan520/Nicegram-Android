@@ -1,0 +1,10 @@
+tag,release_name,asset_name,expected_bytes,local_bytes,remote_bytes,status,error
+"1.68.0","Nicegram 1.68.0","app.apk","163954182","163954182","163954182","already_uploaded",""
+"1.66.1","Nicegram 1.66.1","app.apk","162707192","162707192","162707192","already_uploaded",""
+"1.64.1","Nicegram 1.64.1","app.apk","124628893","124628893","124628893","already_uploaded",""
+"1.64.0","Nicegram 1.64.0","app.apk","124687473","124687473","124687473","uploaded",""
+"1.62.1","Nicegram 1.62.1","app.apk","166454328","166454328","166454328","uploaded",""
+"1.61.0","Nicegram 1.61.0","app.apk","153096204","153096204","153096204","uploaded",""
+"1.60.1","Nicegram 1.60.1","app.apk","153124215","153124215","153124215","uploaded",""
+"1.59.1","Nicegram 1.59.1","app.apk","346245089","346245089","346245089","uploaded",""
+"1.59.0","Nicegram 1.59.0","app.apk","346327121","346327121","346327121","uploaded",""

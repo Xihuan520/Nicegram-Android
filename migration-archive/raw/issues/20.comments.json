@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://api.github.com/repos/nicegram/Nicegram-Android/issues/comments/3538439155",
+    "html_url": "https://github.com/nicegram/Nicegram-Android/issues/20#issuecomment-3538439155",
+    "issue_url": "https://api.github.com/repos/nicegram/Nicegram-Android/issues/20",
+    "id": 3538439155,
+    "node_id": "IC_kwDOGlo6zs7S6Evz",
+    "user": {
+      "login": "angeluribe627-beep",
+      "id": 243284162,
+      "node_id": "U_kgDODoA4wg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/243284162?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/angeluribe627-beep",
+      "html_url": "https://github.com/angeluribe627-beep",
+      "followers_url": "https://api.github.com/users/angeluribe627-beep/followers",
+      "following_url": "https://api.github.com/users/angeluribe627-beep/following{/other_user}",
+      "gists_url": "https://api.github.com/users/angeluribe627-beep/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/angeluribe627-beep/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/angeluribe627-beep/subscriptions",
+      "organizations_url": "https://api.github.com/users/angeluribe627-beep/orgs",
+      "repos_url": "https://api.github.com/users/angeluribe627-beep/repos",
+      "events_url": "https://api.github.com/users/angeluribe627-beep/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/angeluribe627-beep/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2025-11-16T09:10:30Z",
+    "updated_at": "2025-11-16T09:10:30Z",
+    "body": "> \n\n",
+    "author_association": "NONE",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/nicegram/Nicegram-Android/issues/comments/3538439155/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "sha": "e86869a042a39008785c583cad9e99613269853e",
+    "filename": "TMessagesProj/jni/boringssl/util/bot/go/bootstrap.py",
+    "status": "modified",
+    "additions": 20,
+    "deletions": 1,
+    "changes": 21,
+    "blob_url": "https://github.com/nicegram/Nicegram-Android/blob/0aab4b8e3c93aeb14627bd44b36c825c75e10c36/TMessagesProj%2Fjni%2Fboringssl%2Futil%2Fbot%2Fgo%2Fbootstrap.py",
+    "raw_url": "https://github.com/nicegram/Nicegram-Android/raw/0aab4b8e3c93aeb14627bd44b36c825c75e10c36/TMessagesProj%2Fjni%2Fboringssl%2Futil%2Fbot%2Fgo%2Fbootstrap.py",
+    "contents_url": "https://api.github.com/repos/nicegram/Nicegram-Android/contents/TMessagesProj%2Fjni%2Fboringssl%2Futil%2Fbot%2Fgo%2Fbootstrap.py?ref=0aab4b8e3c93aeb14627bd44b36c825c75e10c36",
+    "patch": "@@ -132,7 +132,26 @@ def install_toolset(toolset_root, url):\n       f.extractall(toolset_root)\n   elif pkg_path.endswith('.tar.gz'):\n     with tarfile.open(pkg_path, 'r:gz') as f:\n-      f.extractall(toolset_root)\n+      def is_within_directory(directory, target):\n+          \n+          abs_directory = os.path.abspath(directory)\n+          abs_target = os.path.abspath(target)\n+      \n+          prefix = os.path.commonprefix([abs_directory, abs_target])\n+          \n+          return prefix == abs_directory\n+      \n+      def safe_extract(tar, path=\".\", members=None, *, numeric_owner=False):\n+      \n+          for member in tar.getmembers():\n+              member_path = os.path.join(path, member.name)\n+              if not is_within_directory(path, member_path):\n+                  raise Exception(\"Attempted Path Traversal in Tar File\")\n+      \n+          tar.extractall(path, members, numeric_owner=numeric_owner) \n+          \n+      \n+      safe_extract(f, toolset_root)\n   else:\n     raise Failure('Unrecognized archive format')\n "
+  }
+]

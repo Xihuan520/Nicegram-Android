@@ -1,0 +1,14 @@
+[
+  {
+    "sha": "276cd318ac2d9debf7dfd15c783db031cc3d73bb",
+    "filename": "settings.gradle",
+    "status": "modified",
+    "additions": 1,
+    "deletions": 0,
+    "changes": 1,
+    "blob_url": "https://github.com/nicegram/Nicegram-Android/blob/de7e6cbaac8b34cbb33a3f36d51808379329f378/settings.gradle",
+    "raw_url": "https://github.com/nicegram/Nicegram-Android/raw/de7e6cbaac8b34cbb33a3f36d51808379329f378/settings.gradle",
+    "contents_url": "https://api.github.com/repos/nicegram/Nicegram-Android/contents/settings.gradle?ref=de7e6cbaac8b34cbb33a3f36d51808379329f378",
+    "patch": "@@ -8,6 +8,7 @@ include ':nicegram-features'\n def modules = [\r\n         'assistant-core',\r\n         'feature-nicegram-assistant',\r\n+        'feature disable sensitive settings\r\n         'feature-ai-chat',\r\n         'feature-nicegram-billing',\r\n         'feature-auth',\r"
+  }
+]
