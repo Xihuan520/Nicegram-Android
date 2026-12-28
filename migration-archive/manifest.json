@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T16:27:40.860525+00:00",
+  "generated_at": "2026-12-28T01:21:06.635429+00:00",
   "source_repo": "nicegram/Nicegram-Android",
   "target_repo": "Xihuan520/Nicegram-Android",
   "issue_count": 26,
@@ -13,11 +13,12 @@
     "30.patch"
   ],
   "release": {
-    "total": 9,
+    "total": 71,
     "statuses": {
-      "already_uploaded": 3,
-      "uploaded": 6
+      "already_uploaded": 68,
+      "release_create_failed": 1,
+      "uploaded": 2
     },
-    "bytes": 1741224697
+    "bytes": 20807004720
   }
 }

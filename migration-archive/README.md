@@ -1,6 +1,6 @@
 # Nicegram Android 协作记录迁移归档
 
-生成时间：`2026-12-27T16:27:40.857430+00:00`
+生成时间：`2026-12-28T01:21:06.628294+00:00`
 
 - 源仓库：[nicegram/Nicegram-Android](https://github.com/nicegram/Nicegram-Android)
 - 目标仓库：[Xihuan520/Nicegram-Android](https://github.com/Xihuan520/Nicegram-Android)
@@ -28,11 +28,11 @@ GitHub 不支持把一个仓库的 Pull Request 原生复制为另一个仓库�
 
 ## Release 统计
 
-- 清单记录数：9
-- 状态：already_uploaded=3, uploaded=6
-- 已记录资产字节数：1,741,224,697
+- 清单记录数：71
+- 状态：already_uploaded=68, release_create_failed=1, uploaded=2
+- 已记录资产字节数：20,807,004,720
 
-Release APK 二进制不复制到本归档分支；APK 已按 Release 标签上传到目标仓库，完整下载/上传校验见 `reports/release-manifest.csv`。
+Release APK 二进制不复制到本归档分支；APK 已按 Release 标签上传到目标仓库。断点重跑产生的重复行已在 `reports/release-manifest-deduped.csv` 去重，原始追加记录保留在 `reports/release-manifest.csv`。
 
 ## 补丁文件
 
@@ -48,7 +48,8 @@ PR #2 的 GitHub 补丁接口曾返回 `422 The patch is taking too long to gene
 - `raw/pulls/`：原 PR、评论、Review、行内评论和文件清单 JSON。
 - `patches/`：可直接应用的 Git 补丁。
 - `reports/issues-prs-migration.csv`：Issue/PR 迁移逐项状态。
-- `reports/release-manifest.csv`：Release 资产大小、远端大小和状态。
+- `reports/release-manifest.csv`：Release 资产大小、远端大小和状态（追加日志）。
+- `reports/release-manifest-deduped.csv`：按“版本+资产名”去重后的最终清单。
 - `state/issues-prs-state.json`：断点续跑映射。
 - `scripts/`：迁移脚本。
 

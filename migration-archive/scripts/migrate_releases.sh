@@ -37,7 +37,8 @@ fi
 
 append_csv() {
   local tag="$1" name="$2" asset="$3" expected="$4" local_size="$5" remote_size="$6" status="$7" error="${8:-}"
-  jq -n \
+  local line
+  line="$(jq -n \
     --arg tag "$tag" \
     --arg name "$name" \
     --arg asset "$asset" \
@@ -46,7 +47,15 @@ append_csv() {
     --arg remote "$remote_size" \
     --arg status "$status" \
     --arg error "$error" \
-    -r '[$tag,$name,$asset,$expected,$local,$remote,$status,$error] | @csv' >> "$CSV"
+    -r '[$tag,$name,$asset,$expected,$local,$remote,$status,$error] | @csv')"
+
+  # Successful rows are idempotent across resume runs; failed attempts remain recorded.
+  if [[ "$status" == "uploaded" || "$status" == "already_uploaded" ]] && [[ -z "$error" ]]; then
+    if grep -Fq "$line" "$CSV" 2>/dev/null; then
+      return 0
+    fi
+  fi
+  printf '%s\n' "$line" >> "$CSV"
 }
 
 log "Fetching release list from $SRC"
@@ -96,10 +105,22 @@ while IFS= read -r release; do
     '{tag_name:$tag,name:$name,body:$body,prerelease:$prerelease}' > "$payload_file"
 
   if ! gh release view "$tag" -R "$DST" >/dev/null 2>&1; then
-    retry "create release $tag" gh api -X POST "repos/$DST/releases" --input "$payload_file"
+    if ! retry "create release $tag" gh api -X POST "repos/$DST/releases" --input "$payload_file" >/dev/null; then
+      append_csv "$tag" "$title" "__release__" "0" "0" "0" "release_create_failed" "create release failed after retries"
+      rm -f "$payload_file" "$body_file"
+      continue
+    fi
   else
-    release_id="$(retry "get release id $tag" gh api "repos/$DST/releases/tags/$tag" --jq '.id')"
-    retry "update release metadata $tag" gh api -X PATCH "repos/$DST/releases/$release_id" --input "$payload_file" >/dev/null
+    if ! release_id="$(retry "get release id $tag" gh api "repos/$DST/releases/tags/$tag" --jq '.id')"; then
+      append_csv "$tag" "$title" "__release__" "0" "0" "0" "release_lookup_failed" "get release id failed after retries"
+      rm -f "$payload_file" "$body_file"
+      continue
+    fi
+    if ! retry "update release metadata $tag" gh api -X PATCH "repos/$DST/releases/$release_id" --input "$payload_file" >/dev/null; then
+      append_csv "$tag" "$title" "__release__" "0" "0" "0" "release_update_failed" "update release metadata failed after retries"
+      rm -f "$payload_file" "$body_file"
+      continue
+    fi
   fi
   rm -f "$payload_file" "$body_file"
 
@@ -148,7 +169,12 @@ while IFS= read -r release; do
       log "Local asset already complete: $asset_name"
     fi
 
-    remote_assets_json="$(retry "read target assets $tag" gh release view "$tag" -R "$DST" --json assets --jq '.assets')"
+    if ! remote_assets_json="$(retry "read target assets $tag" gh release view "$tag" -R "$DST" --json assets --jq '.assets')"; then
+      status="remote_read_failed"
+      error_msg="read target assets failed after retries"
+      append_csv "$tag" "$title" "$asset_name" "$expected_size" "$local_size" "0" "$status" "$error_msg"
+      continue
+    fi
     remote_size="$(printf '%s' "$remote_assets_json" | jq -r --arg n "$asset_name" '.[]? | select(.name==$n) | .size' | head -n1)"
     remote_size="${remote_size:-0}"
 
@@ -164,7 +190,12 @@ while IFS= read -r release; do
         continue
       fi
 
-      remote_assets_json="$(retry "verify uploaded asset $tag" gh release view "$tag" -R "$DST" --json assets --jq '.assets')"
+      if ! remote_assets_json="$(retry "verify uploaded asset $tag" gh release view "$tag" -R "$DST" --json assets --jq '.assets')"; then
+        status="upload_verify_read_failed"
+        error_msg="upload succeeded but target verification read failed after retries"
+        append_csv "$tag" "$title" "$asset_name" "$expected_size" "$local_size" "0" "$status" "$error_msg"
+        continue
+      fi
       remote_size="$(printf '%s' "$remote_assets_json" | jq -r --arg n "$asset_name" '.[]? | select(.name==$n) | .size' | head -n1)"
       remote_size="${remote_size:-0}"
       if [[ "$remote_size" != "$expected_size" ]]; then

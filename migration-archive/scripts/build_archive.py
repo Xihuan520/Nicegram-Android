@@ -42,8 +42,35 @@ def item_kind(number: str) -> str:
     return "Issue"
 
 
+def dedupe_release_csv() -> Path | None:
+    source = OUT / "reports" / "release-manifest.csv"
+    if not source.exists():
+        return None
+
+    with source.open(encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh)
+        fieldnames = reader.fieldnames or []
+        latest: dict[tuple[str, str], dict[str, str]] = {}
+        order: list[tuple[str, str]] = []
+        for row in reader:
+            key = (row.get("tag", ""), row.get("asset_name", ""))
+            if key not in latest:
+                order.append(key)
+            latest[key] = row
+
+    deduped = OUT / "reports" / "release-manifest-deduped.csv"
+    with deduped.open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fieldnames)
+        writer.writeheader()
+        for key in order:
+            writer.writerow(latest[key])
+    return deduped
+
+
 def release_summary() -> dict:
-    path = ROOT / "reports" / "release-manifest.csv"
+    path = OUT / "reports" / "release-manifest-deduped.csv"
+    if not path.exists():
+        path = ROOT / "reports" / "release-manifest.csv"
     if not path.exists():
         return {"total": 0, "statuses": {}, "bytes": 0}
     statuses: Counter[str] = Counter()
@@ -124,7 +151,7 @@ GitHub 不支持把一个仓库的 Pull Request 原生复制为另一个仓库�
 - 状态：{release_status}
 - 已记录资产字节数：{release['bytes']:,}
 
-Release APK 二进制不复制到本归档分支；APK 已按 Release 标签上传到目标仓库，完整下载/上传校验见 `reports/release-manifest.csv`。
+Release APK 二进制不复制到本归档分支；APK 已按 Release 标签上传到目标仓库。断点重跑产生的重复行已在 `reports/release-manifest-deduped.csv` 去重，原始追加记录保留在 `reports/release-manifest.csv`。
 
 ## 补丁文件
 
@@ -138,7 +165,8 @@ PR #2 的 GitHub 补丁接口曾返回 `422 The patch is taking too long to gene
 - `raw/pulls/`：原 PR、评论、Review、行内评论和文件清单 JSON。
 - `patches/`：可直接应用的 Git 补丁。
 - `reports/issues-prs-migration.csv`：Issue/PR 迁移逐项状态。
-- `reports/release-manifest.csv`：Release 资产大小、远端大小和状态。
+- `reports/release-manifest.csv`：Release 资产大小、远端大小和状态（追加日志）。
+- `reports/release-manifest-deduped.csv`：按“版本+资产名”去重后的最终清单。
 - `state/issues-prs-state.json`：断点续跑映射。
 - `scripts/`：迁移脚本。
 
@@ -175,9 +203,18 @@ def main() -> None:
     for name in ("raw", "patches", "reports", "state"):
         copy_tree(name)
 
+    dedupe_release_csv()
+
     scripts = OUT / "scripts"
     scripts.mkdir()
-    for script in ("migrate_issues_prs.py", "migrate_releases.sh", "build_archive.py"):
+    for script in (
+        "migrate_issues_prs.py",
+        "migrate_releases.sh",
+        "supervise_releases.sh",
+        "watchdog_release.sh",
+        "finalize_archive_after_releases.sh",
+        "build_archive.py",
+    ):
         src = ROOT / script
         if src.exists():
             shutil.copy2(src, scripts / script)
